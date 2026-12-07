@@ -16,6 +16,7 @@ import { ProductReveal, ProductRevealProps } from "./components/ProductReveal";
 import { CaptionOverlay, WordCaption } from "./components/CaptionOverlay";
 import { CollageBurst, CollageBurstProps } from "./CollageBurst";
 import { LyricOverlay, LyricOverlayProps, calculateLyricOverlayMetadata } from "./LyricOverlay";
+import { CotPilot, CotPilotProps } from "./CotPilot";
 
 // ---------------------------------------------------------------------------
 // Theme System — prevents every video from looking like dark fintech
@@ -283,6 +284,16 @@ export const Root: React.FC = () => {
           curtainEndSeconds: 3.0,
           clips: [],
         } as CollageBurstProps}
+      />
+      <Composition
+        id="CotPilot"
+        component={CotPilot}
+        durationInFrames={30 * 30}
+        fps={30}
+        width={1920}
+        height={1080}
+        defaultProps={{ base: "", duration: 30, audio: "", xfade: 0.4, scenes: [], labels: [], cover: { src: "", start: 0, end: 0, x: 0, y: 0, h: 0 }, captions: [], captionStyle: { size: 44, color: "#F3E9D2", bg: "rgba(34,37,42,0.78)", bottom: 70 } } as CotPilotProps}
+        calculateMetadata={async ({ props }) => ({ durationInFrames: Math.round((props.duration as number) * 30) })}
       />
       <Composition
         id="LyricOverlay"
